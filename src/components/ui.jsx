@@ -36,13 +36,15 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 
 export function Section({ id, index, title, intro, children, className = '' }) {
   return (
-    <section id={id} className={`mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32 print:py-8 ${className}`}>
-      <Reveal className="mb-12 md:mb-16 print:mb-6 print:break-inside-avoid print:break-after-avoid">
+    <section id={id} className={`mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32 print:py-3 ${className}`}>
+      <Reveal className="mb-12 md:mb-16 print:mb-4 print:break-inside-avoid print:break-after-avoid">
         <p className="font-mono text-xs tracking-widest text-accent-600 uppercase dark:text-accent-400">
-          {index} / {title}
+          {/* Print regroups sections, so the numbering would read out of order there. */}
+          <span className="print:hidden">{index} / </span>
+          {title}
         </p>
         {intro && (
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl print:mt-1 print:max-w-none print:text-3xl">
             {intro}
           </h2>
         )}

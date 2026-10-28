@@ -50,15 +50,27 @@ export default function App() {
     <>
       <CursorGlow />
       <Navbar />
-      <main className="relative z-10">
+      {/* In print, sections are regrouped into landscape pages:
+          intro + about | skills + certificates | projects | resume + contact */}
+      <main className="relative z-10 print:flex print:flex-col">
         <Hero />
         <div className="border-t border-zinc-100 dark:border-zinc-900" />
         <About />
-        <Skills />
-        <Projects />
-        <Certificates />
-        <Resume />
-        <Contact />
+        <div className="print:break-before-page">
+          <Skills />
+        </div>
+        <div className="print:order-2 print:break-before-page">
+          <Projects />
+        </div>
+        <div className="print:order-1">
+          <Certificates />
+        </div>
+        <div className="print:order-3 print:break-before-page">
+          <Resume />
+        </div>
+        <div className="print:hidden">
+          <Contact />
+        </div>
       </main>
       <footer className="relative z-10 print:hidden border-t border-zinc-200 py-8 dark:border-zinc-800">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-sm text-zinc-500 sm:flex-row sm:px-6">

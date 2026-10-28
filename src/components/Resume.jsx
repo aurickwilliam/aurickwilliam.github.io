@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile, timeline } from '../data/portfolio'
-import { Icon, Magnetic, Reveal, Section, buttonPrimary, buttonSecondary } from './ui'
+import { Icon, Magnetic, Reveal, Section, buttonPrimary, buttonSecondary, displayUrl } from './ui'
 
 // Checks the resume PDF actually exists so we can show a placeholder until it's added.
 function useFileExists(url) {
@@ -22,7 +22,7 @@ export default function Resume() {
 
   return (
     <Section id="resume" index="05" title="Resume" intro="The one-page version, ready to download.">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] print:grid-cols-2 print:gap-8">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] print:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:gap-8">
         <Reveal className="self-start overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 print:break-inside-avoid dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
             <span className="flex items-center gap-2 font-mono text-xs text-zinc-500">
@@ -78,6 +78,17 @@ export default function Resume() {
               </Reveal>
             ))}
           </ol>
+
+          {/* The Contact section is hidden in print, so its details close out this page. */}
+          <div className="mt-6 hidden rounded-2xl border border-zinc-200 p-5 print:block">
+            <p className="text-lg font-bold tracking-tight">
+              Let's build something <span className="text-accent-600">together.</span>
+            </p>
+            <p className="mt-1 text-sm text-zinc-600">Open to internships, junior roles, and freelance projects.</p>
+            <p className="mt-3 text-sm font-medium">
+              {[profile.email, ...Object.values(profile.socials).filter(Boolean).map(displayUrl)].join('  ·  ')}
+            </p>
+          </div>
         </div>
       </div>
     </Section>

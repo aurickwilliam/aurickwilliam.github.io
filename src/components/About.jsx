@@ -4,7 +4,7 @@ import { Reveal, Section } from './ui'
 export default function About() {
   return (
     <Section id="about" index="01" title="About" intro="A developer who likes shipping things people actually use.">
-      <div className="grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16 print:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:gap-10">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16 print:grid-cols-[16rem_minmax(0,1fr)] print:gap-10">
         <Reveal className="group relative mx-auto w-full max-w-xs md:mx-0">
           <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-accent-500 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900">
@@ -29,7 +29,7 @@ export default function About() {
             </Reveal>
           ))}
 
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
+          <dl className="mt-10 grid grid-cols-2 print:mt-6 print:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
             {about.facts.map((fact, i) => (
               <Reveal
                 key={fact.label}

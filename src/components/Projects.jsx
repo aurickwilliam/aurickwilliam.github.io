@@ -30,7 +30,10 @@ function ProjectCard({ project, seed, onOpen }) {
     >
       <button
         onClick={onOpen}
-        className="relative aspect-[16/10] overflow-hidden text-left focus-visible:outline-none"
+        // Placeholder covers only repeat the title, so they are dropped on paper.
+        className={`relative aspect-[16/10] overflow-hidden text-left focus-visible:outline-none print:aspect-[5/2] ${
+          project.image ? '' : 'print:hidden'
+        }`}
         aria-label={`Open details for ${project.title}`}
       >
         <Cover
@@ -45,7 +48,10 @@ function ProjectCard({ project, seed, onOpen }) {
         </span>
       </button>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5 print:p-4">
+        <p className="mb-1 hidden font-mono text-[10px] tracking-wider text-accent-600 uppercase print:block">
+          {project.category}
+        </p>
         <h3 className="text-lg font-semibold tracking-tight">
           <button onClick={onOpen} className="text-left after:absolute after:inset-0 focus-visible:outline-none">
             {project.title}
@@ -124,7 +130,7 @@ export default function Projects() {
         })}
       </Reveal>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-4 print:gap-3">
         {shown.map((project, i) => (
           <Reveal key={`${filter}-${project.title}`} delay={(i % 3) * 80} className="h-full">
             <ProjectCard
