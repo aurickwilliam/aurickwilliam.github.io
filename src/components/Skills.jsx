@@ -7,7 +7,7 @@ export default function Skills() {
 
   return (
     <Section id="skills" index="02" title="Skills" intro="The tools I reach for, and the ones I'm still sharpening.">
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3 print:grid-cols-3 print:gap-4">
         {skills.map((group, gi) => (
           <Reveal
             key={group.group}

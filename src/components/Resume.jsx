@@ -22,8 +22,8 @@ export default function Resume() {
 
   return (
     <Section id="resume" index="05" title="Resume" intro="The one-page version, ready to download.">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Reveal className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] print:grid-cols-2 print:gap-8">
+        <Reveal className="self-start overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 print:break-inside-avoid dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
             <span className="flex items-center gap-2 font-mono text-xs text-zinc-500">
               <Icon name="file" />
@@ -35,8 +35,15 @@ export default function Resume() {
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
             </div>
           </div>
+          {profile.resumePreview && (
+            <img src={profile.resumePreview} alt="Resume" className="hidden w-full bg-white print:block" />
+          )}
           {hasResume ? (
-            <iframe src={`${profile.resume}#toolbar=0&navpanes=0&view=FitH`} title="Resume preview" className="h-[70vh] max-h-[720px] w-full bg-white" />
+            <iframe
+              src={`${profile.resume}#toolbar=0&navpanes=0&view=FitH`}
+              title="Resume preview"
+              className="h-[70vh] max-h-[720px] w-full bg-white print:hidden"
+            />
           ) : (
             <div className="flex h-[420px] flex-col items-center justify-center gap-3 p-8 text-center">
               <Icon name="file" className="h-10 w-10 text-zinc-300 dark:text-zinc-700" />
@@ -49,7 +56,7 @@ export default function Resume() {
         </Reveal>
 
         <div>
-          <Reveal className="flex flex-wrap gap-3">
+          <Reveal className="flex flex-wrap gap-3 print:hidden">
             <Magnetic href={profile.resume} download={profile.resumeDownloadName} className={buttonPrimary}>
               <Icon name="download" />
               Download PDF
@@ -60,9 +67,9 @@ export default function Resume() {
             </Magnetic>
           </Reveal>
 
-          <ol className="relative mt-12 border-l border-zinc-200 dark:border-zinc-800">
+          <ol className="relative mt-12 print:mt-0 border-l border-zinc-200 dark:border-zinc-800">
             {timeline.map((item, i) => (
-              <Reveal as="li" key={i} delay={i * 100} className="group relative mb-10 pl-6 last:mb-0">
+              <Reveal as="li" key={i} delay={i * 100} className="group relative mb-10 pl-6 last:mb-0 print:mb-5">
                 <span className="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full border-2 border-white bg-zinc-300 transition-colors group-hover:bg-accent-500 dark:border-zinc-950 dark:bg-zinc-700" />
                 <p className="font-mono text-xs text-zinc-500">{item.period}</p>
                 <h3 className="mt-1 font-semibold">{item.title}</h3>

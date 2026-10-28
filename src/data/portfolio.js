@@ -14,6 +14,7 @@ export const profile = {
   photo: '/profile.png',
   resume: '/RESUME_LORENZO.pdf',
   resumeDownloadName: 'Aurick-Lorenzo-Resume.pdf',
+  resumePreview: '/resume-preview.jpg', // image of the resume used when printing the site
   available: true, // shows the "Open to opportunities" badge
   socials: {
     github: 'https://github.com/aurickwilliam',

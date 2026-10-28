@@ -9,7 +9,7 @@ export default function Certificates() {
 
   return (
     <Section id="certificates" index="04" title="Certificates" intro="Courses and credentials I've earned along the way.">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4 print:gap-3">
         {certificates.map((cert, i) => (
           <Reveal key={i} delay={(i % 4) * 80} className="h-full">
             <button

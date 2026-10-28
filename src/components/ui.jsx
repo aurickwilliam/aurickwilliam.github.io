@@ -36,8 +36,8 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 
 export function Section({ id, index, title, intro, children, className = '' }) {
   return (
-    <section id={id} className={`mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32 ${className}`}>
-      <Reveal className="mb-12 md:mb-16">
+    <section id={id} className={`mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32 print:py-8 ${className}`}>
+      <Reveal className="mb-12 md:mb-16 print:mb-6 print:break-inside-avoid print:break-after-avoid">
         <p className="font-mono text-xs tracking-widest text-accent-600 uppercase dark:text-accent-400">
           {index} / {title}
         </p>
@@ -86,6 +86,9 @@ export const buttonPrimary =
 
 export const buttonSecondary =
   'rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold hover:border-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 dark:border-zinc-700 dark:hover:border-zinc-300'
+
+// "https://github.com/x/" -> "github.com/x", for printed links.
+export const displayUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 export function Chip({ children, className = '' }) {
   return (

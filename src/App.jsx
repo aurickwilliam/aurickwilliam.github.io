@@ -36,7 +36,7 @@ function BackToTop() {
     <a
       href="#home"
       aria-label="Back to top"
-      className={`fixed right-4 bottom-4 z-30 rounded-full border border-zinc-200 bg-white/80 p-3 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6 dark:border-zinc-800 dark:bg-zinc-900/80 ${
+      className={`fixed right-4 bottom-4 z-30 print:hidden rounded-full border border-zinc-200 bg-white/80 p-3 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6 dark:border-zinc-800 dark:bg-zinc-900/80 ${
         show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
@@ -60,7 +60,7 @@ export default function App() {
         <Resume />
         <Contact />
       </main>
-      <footer className="relative z-10 border-t border-zinc-200 py-8 dark:border-zinc-800">
+      <footer className="relative z-10 print:hidden border-t border-zinc-200 py-8 dark:border-zinc-800">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-sm text-zinc-500 sm:flex-row sm:px-6">
           <p>
             © {new Date().getFullYear()} {profile.name}

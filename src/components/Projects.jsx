@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { projects } from '../data/portfolio'
 import { prefersReducedMotion } from '../hooks'
 import Modal from './Modal'
-import { Chip, Cover, Icon, Reveal, Section } from './ui'
+import { Chip, Cover, Icon, Reveal, Section, displayUrl } from './ui'
 
 const categories = ['All', ...new Set(projects.map((p) => p.category))]
 
@@ -62,7 +62,11 @@ function ProjectCard({ project, seed, onOpen }) {
             <Chip key={s}>{s}</Chip>
           ))}
         </div>
-        <div className="relative z-10 mt-5 flex items-center gap-4 text-sm font-medium">
+        <div className="mt-4 hidden space-y-0.5 font-mono text-[10px] break-all text-zinc-600 print:block">
+          {project.live && <p>Live: {displayUrl(project.live)}</p>}
+          {project.repo && <p>Code: {displayUrl(project.repo)}</p>}
+        </div>
+        <div className="relative z-10 mt-5 flex items-center gap-4 text-sm font-medium print:hidden">
           {project.live && (
             <a
               href={project.live}
@@ -98,7 +102,7 @@ export default function Projects() {
 
   return (
     <Section id="projects" index="03" title="Projects" intro="Selected work, from school systems to shipped web apps.">
-      <Reveal className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+      <Reveal className="mb-8 flex flex-wrap gap-2 print:hidden" role="tablist" aria-label="Filter projects">
         {categories.map((c) => {
           const count = c === 'All' ? projects.length : projects.filter((p) => p.category === c).length
           return (
@@ -120,7 +124,7 @@ export default function Projects() {
         })}
       </Reveal>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-4">
         {shown.map((project, i) => (
           <Reveal key={`${filter}-${project.title}`} delay={(i % 3) * 80} className="h-full">
             <ProjectCard
