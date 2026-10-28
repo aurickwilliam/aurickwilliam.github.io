@@ -12,7 +12,7 @@ export default function About() {
               <img
                 src={profile.photo}
                 alt={profile.name}
-                className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-zinc-200 to-zinc-100 text-6xl font-extrabold text-zinc-400 dark:from-zinc-800 dark:to-zinc-900 dark:text-zinc-600">

@@ -6,59 +6,60 @@ export const profile = {
   name: 'Aurick William Lorenzo',
   shortName: 'Aurick',
   initials: 'AL',
-  roles: ['web apps.', 'mobile apps.', 'clean interfaces.', 'things people use.'],
+  roles: ['web apps.', 'mobile apps.', 'games.', 'things people use.'],
   tagline:
-    'Computer Science student from the Philippines who builds web and mobile apps with React, Tailwind, and Flutter.',
-  location: 'Caloocan, Philippines',
+    'Computer Science student majoring in Software Engineering. I build web and mobile apps with React, React Native, Next.js, and Flutter.',
+  location: 'Valenzuela City, Metro Manila',
   email: 'aurickwilliam21@gmail.com',
-  photo: null, // TODO: add /public/profile.jpg and set to '/profile.jpg'
-  resume: '/resume.pdf', // TODO: add /public/resume.pdf
+  photo: '/profile.png',
+  resume: '/RESUME_LORENZO.pdf',
+  resumeDownloadName: 'Aurick-Lorenzo-Resume.pdf',
   available: true, // shows the "Open to opportunities" badge
   socials: {
     github: 'https://github.com/aurickwilliam',
-    linkedin: null, // TODO: LinkedIn profile URL
+    linkedin: 'https://www.linkedin.com/in/aurickwilliam',
   },
 }
 
 export const about = {
-  // TODO: replace with your own words
   paragraphs: [
-    "I'm a Computer Science student at STI College Caloocan who enjoys turning ideas into products people can actually use. I started with Python and Java desktop programs and now spend most of my time on the web and mobile.",
-    'Lately I build with React, Vite, Tailwind, and TypeScript, and I ship mobile apps with Flutter. I care about clean, fast interfaces and code that is easy for the next person to read.',
+    "I'm a Computer Science student at STI College Caloocan, majoring in Software Engineering and on the President's List every year since 2023. I like turning ideas into products people can actually use.",
+    'I build full-stack web and mobile apps with React, React Native, Next.js, and Flutter, using Supabase and Firebase on the back end. My rental platform APT won Best Methods of Research in 2025, and lately I have been exploring AI agents on AWS.',
   ],
   facts: [
-    { label: 'Based in', value: 'Philippines' },
+    { label: 'Based in', value: 'Valenzuela City, PH' },
     { label: 'Studying', value: 'BS Computer Science' },
-    { label: 'School', value: 'STI College Caloocan' },
-    { label: 'Focus', value: 'Front-end & Mobile' },
+    { label: 'Major', value: 'Software Engineering' },
+    { label: 'Honors', value: "President's Lister" },
   ],
 }
 
 export const skills = [
   {
     group: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'Dart', 'HTML', 'CSS'],
+    items: ['JavaScript', 'TypeScript', 'Java', 'C#', 'HTML', 'CSS', 'Python', 'Dart', 'SQL'],
   },
   {
     group: 'Frameworks & Libraries',
-    items: ['React', 'Tailwind CSS', 'Flutter', 'Vite', 'Tkinter', 'Java Swing'],
+    items: ['React', 'React Native', 'Next.js', 'Tailwind CSS', 'Node.js', 'Expo', 'Flutter', 'Unity'],
   },
   {
     group: 'Tools & Platforms',
-    items: ['Git', 'GitHub', 'Figma', 'Firebase', 'Vercel', 'Android Studio', 'VS Code'],
+    items: ['Git', 'GitHub', 'Figma', 'Supabase', 'Firebase', 'MySQL', 'PayMongo', 'Android Studio', 'Vercel'],
   },
 ]
 
 export const projects = [
   {
-    title: 'APT — Rental Platform',
+    title: 'APT — A Place to Thrive',
     category: 'Web',
     featured: true,
+    award: 'Best Methods of Research 2025',
     summary:
-      'A rental platform for students, renters, and property owners that covers everything from searching listings to managing properties.',
+      'A rental management platform for CAMANAVA housing: browse apartments, pay rent, and talk to landlords from web or mobile.',
     details:
-      'APT simplifies the renting process with a clean, user-friendly interface. Renters can search and compare listings while owners manage their properties in one place.',
-    stack: ['TypeScript', 'React', 'Tailwind CSS'],
+      'A React Native and Next.js platform that covers the whole renting process, from browsing apartments and tenant applications to paying rent and messaging landlords. I implemented document and ID verification, real-time payments through PayMongo, and an AI chatbot that helps renters find apartments. Awarded Best Methods of Research (2025).',
+    stack: ['Next.js', 'React Native', 'TypeScript', 'PayMongo', 'Tailwind CSS'],
     image: null, // TODO: screenshot
     live: 'https://apt-rental-platform-seven.vercel.app',
     repo: 'https://github.com/aurickwilliam/apt-rental-platform',
@@ -67,12 +68,34 @@ export const projects = [
     title: 'STI StartNow',
     category: 'Mobile',
     featured: true,
-    summary: 'A mobile enrollment app for STI students, built with Flutter.',
-    details: 'Streamlines the student enrollment flow on mobile. TODO: add what problem it solved and your role.',
-    stack: ['Dart', 'Flutter'],
-    image: null,
+    summary: 'A Flutter mobile app that serves as the online enrollment system for STI College Caloocan.',
+    details:
+      'Covers the full enrollment flow: authentication, student information, payment details, and section selection, all from a phone.',
+    stack: ['Flutter', 'Dart'],
+    image: null, // TODO: screenshot
     live: null,
     repo: 'https://github.com/aurickwilliam/sti-startnow',
+  },
+  {
+    title: 'Pilgrim',
+    category: 'Games',
+    summary: 'A roguelike where a ronin explores and adventures through the land of the dead.',
+    details:
+      'Built in Unity with C#, using open-source assets and Gemini-generated art. Features challenging enemies and bosses, with story told through visual cutscenes.',
+    stack: ['Unity', 'C#'],
+    image: null, // TODO: screenshot
+    live: null,
+    repo: null, // TODO: repo or itch.io link
+  },
+  {
+    title: 'Character Fighting Game',
+    category: 'Games',
+    summary: 'A fighting game centred on creating and customising your own character.',
+    details: 'Finals system project for Computer Programming 3, built in C#.',
+    stack: ['C#', '.NET'],
+    image: null,
+    live: null,
+    repo: 'https://github.com/aurickwilliam/copro3-2024-cs301-lorenzo',
   },
   {
     title: 'Libro — Library Browser',
@@ -83,16 +106,6 @@ export const projects = [
     image: null,
     live: null,
     repo: 'https://github.com/aurickwilliam/libro-library-browser',
-  },
-  {
-    title: 'Character Fighting Game',
-    category: 'Desktop',
-    summary: 'A fighting game centred on creating and customising your own character.',
-    details: 'Finals system project for Computer Programming 3, built in C#.',
-    stack: ['C#', '.NET'],
-    image: null,
-    live: null,
-    repo: 'https://github.com/aurickwilliam/copro3-2024-cs301-lorenzo',
   },
   {
     title: 'WikaWisdom',
@@ -124,50 +137,75 @@ export const projects = [
     live: null,
     repo: 'https://github.com/aurickwilliam/apple',
   },
-  {
-    title: 'iOS Calculator',
-    category: 'Desktop',
-    summary: 'A look-alike of the iOS calculator app built with Python Tkinter.',
-    details: 'Recreates the iOS calculator look and behaviour in a desktop GUI.',
-    stack: ['Python', 'Tkinter'],
-    image: null,
-    live: null,
-    repo: 'https://github.com/aurickwilliam/ios-calculator-app',
-  },
 ]
 
-// TODO: replace with your real certificates. Put images in /public/certificates/.
+// image: preview shown on the page; file: the original PDF.
 export const certificates = [
   {
-    title: 'Certificate title',
-    issuer: 'Issuing organisation',
-    date: '2025',
-    image: null,
-    url: null, // verification link
-  },
-  {
-    title: 'Certificate title',
-    issuer: 'Issuing organisation',
-    date: '2025',
-    image: null,
+    title: "President's Lister",
+    issuer: 'STI College Caloocan',
+    date: '1st Sem, S.Y. 2025–2026',
+    note: 'Cumulative GWA of 1.22',
+    image: '/certificates/previews/PL_3.jpg',
+    file: '/certificates/PL_3.pdf',
     url: null,
   },
   {
-    title: 'Certificate title',
-    issuer: 'Issuing organisation',
-    date: '2024',
-    image: null,
+    title: 'Java Fundamentals',
+    issuer: 'Oracle Academy',
+    date: 'June 2024',
+    note: 'Award of course completion',
+    image: '/certificates/previews/certificate_java_fundamental.jpg',
+    file: '/certificates/certificate_java_fundamental.pdf',
+    url: null,
+  },
+  {
+    title: "President's Honors List",
+    issuer: 'STI College Caloocan',
+    date: '2nd Sem, S.Y. 2023–2024',
+    note: 'GWA of 1.25',
+    image: '/certificates/previews/PL_2.jpg',
+    file: '/certificates/PL_2.pdf',
+    url: null,
+  },
+  {
+    title: "President's Honors List",
+    issuer: 'STI College Caloocan',
+    date: '1st Sem, S.Y. 2023–2024',
+    note: 'GWA of 1.21',
+    image: '/certificates/previews/PL_Lorenzo.jpg',
+    file: '/certificates/PL_Lorenzo.pdf',
     url: null,
   },
 ]
 
-// Shown beside the resume preview.
+// Shown beside the resume preview, newest first.
 export const timeline = [
   {
-    period: 'TODO – Present',
-    title: 'BS Computer Science',
-    place: 'STI College Caloocan',
-    description: 'Coursework in programming, data structures and algorithms, and software development.',
+    period: 'Aug 2026',
+    title: 'Build Nights: Kiroverse Workshop Week 8',
+    place: 'Remote, Philippines',
+    description:
+      'Explored AWS agentic tools and built an AI agent with Kiro for a company knowledge-base chatbot.',
   },
-  // TODO: add internships, org roles, freelance work, competitions
+  {
+    period: '2023 – 2027',
+    title: 'BS Computer Science, Software Engineering',
+    place: 'STI College Caloocan',
+    description:
+      "President's Lister 2023–2026. Coursework in data structures and algorithms, software engineering, operating systems, databases, and web and mobile development.",
+  },
+  {
+    period: 'May – Jun 2023',
+    title: 'IT / HR Assistant (OJT)',
+    place: 'Scheele Laboratories Philippines Inc.',
+    description:
+      'Maintained staff hardware, set up routers, networking, and new employee laptops, and supported HR with payroll audits, records, and interviews.',
+  },
+  {
+    period: '2021 – 2023',
+    title: 'Senior High School, ICT: Mobile App & Web Development',
+    place: 'STI College Caloocan',
+    description: 'Where I started building for the web and mobile.',
+  },
 ]

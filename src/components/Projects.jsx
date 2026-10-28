@@ -51,6 +51,11 @@ function ProjectCard({ project, seed, onOpen }) {
             {project.title}
           </button>
         </h3>
+        {project.award && (
+          <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-400/10 dark:text-amber-300">
+            ★ {project.award}
+          </p>
+        )}
         <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.summary}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.stack.map((s) => (
@@ -143,6 +148,11 @@ export default function Projects() {
                 {selected.category}
               </p>
               <h3 className="mt-2 text-2xl font-bold tracking-tight">{selected.title}</h3>
+              {selected.award && (
+                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800 dark:bg-amber-400/10 dark:text-amber-300">
+                  ★ {selected.award}
+                </p>
+              )}
               <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">{selected.details}</p>
               <div className="mt-6 flex flex-wrap gap-1.5">
                 {selected.stack.map((s) => (

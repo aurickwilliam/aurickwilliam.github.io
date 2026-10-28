@@ -35,7 +35,7 @@ export default function Hero() {
             View projects
             <Icon name="arrowDown" />
           </Magnetic>
-          <Magnetic href={profile.resume} download className={buttonSecondary}>
+          <Magnetic href={profile.resume} download={profile.resumeDownloadName} className={buttonSecondary}>
             <Icon name="download" />
             Download resume
           </Magnetic>

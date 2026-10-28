@@ -27,7 +27,7 @@ export default function Resume() {
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
             <span className="flex items-center gap-2 font-mono text-xs text-zinc-500">
               <Icon name="file" />
-              resume.pdf
+              {profile.resume.split('/').pop()}
             </span>
             <div className="flex gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -36,7 +36,7 @@ export default function Resume() {
             </div>
           </div>
           {hasResume ? (
-            <iframe src={`${profile.resume}#view=FitH`} title="Resume preview" className="h-[70vh] max-h-[720px] w-full bg-white" />
+            <iframe src={`${profile.resume}#toolbar=0&navpanes=0&view=FitH`} title="Resume preview" className="h-[70vh] max-h-[720px] w-full bg-white" />
           ) : (
             <div className="flex h-[420px] flex-col items-center justify-center gap-3 p-8 text-center">
               <Icon name="file" className="h-10 w-10 text-zinc-300 dark:text-zinc-700" />
@@ -50,7 +50,7 @@ export default function Resume() {
 
         <div>
           <Reveal className="flex flex-wrap gap-3">
-            <Magnetic href={profile.resume} download className={buttonPrimary}>
+            <Magnetic href={profile.resume} download={profile.resumeDownloadName} className={buttonPrimary}>
               <Icon name="download" />
               Download PDF
             </Magnetic>

@@ -9,25 +9,30 @@ export default function Certificates() {
 
   return (
     <Section id="certificates" index="04" title="Certificates" intro="Courses and credentials I've earned along the way.">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {certificates.map((cert, i) => (
-          <Reveal key={i} delay={(i % 3) * 80}>
+          <Reveal key={i} delay={(i % 4) * 80} className="h-full">
             <button
               onClick={() => setSelected(cert)}
-              className="group flex w-full items-center gap-4 rounded-2xl border border-zinc-200 p-4 text-left transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-zinc-200 text-left transition hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-900/5 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
             >
-              <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg">
-                <Cover src={cert.image} alt={cert.title} label="" seed={i + 2} />
+              <div className="relative aspect-[1400/1082] overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+                <Cover
+                  src={cert.image}
+                  alt={cert.title}
+                  label=""
+                  seed={i + 2}
+                  className="transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute right-3 bottom-3 rounded-full bg-white/90 p-2 text-zinc-700 opacity-0 shadow-sm transition group-hover:opacity-100 dark:bg-zinc-950/80 dark:text-zinc-300">
+                  <Icon name="expand" />
+                </span>
               </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="truncate font-semibold">{cert.title}</h3>
-                <p className="truncate text-sm text-zinc-500">{cert.issuer}</p>
-                <p className="mt-1 font-mono text-xs text-zinc-400">{cert.date}</p>
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="font-semibold">{cert.title}</h3>
+                <p className="text-sm text-zinc-500">{cert.issuer}</p>
+                <p className="mt-auto pt-3 font-mono text-xs text-zinc-400">{cert.date}</p>
               </div>
-              <Icon
-                name="expand"
-                className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:scale-110 group-hover:text-accent-500"
-              />
             </button>
           </Reveal>
         ))}
@@ -49,17 +54,32 @@ export default function Certificates() {
                 <p className="text-sm text-zinc-500">
                   {selected.issuer} · {selected.date}
                 </p>
+                {selected.note && (
+                  <p className="mt-1 text-sm text-accent-600 dark:text-accent-400">{selected.note}</p>
+                )}
               </div>
-              {selected.url && (
-                <a
-                  href={selected.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-accent-400"
-                >
-                  Verify credential <Icon name="arrowUpRight" />
-                </a>
-              )}
+              <div className="flex flex-wrap gap-2">
+                {selected.file && (
+                  <a
+                    href={selected.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold hover:border-zinc-900 dark:border-zinc-700 dark:hover:border-zinc-300"
+                  >
+                    <Icon name="file" /> View PDF
+                  </a>
+                )}
+                {selected.url && (
+                  <a
+                    href={selected.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-accent-400"
+                  >
+                    Verify credential <Icon name="arrowUpRight" />
+                  </a>
+                )}
+              </div>
             </div>
           </>
         )}
