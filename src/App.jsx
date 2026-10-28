@@ -1,0 +1,69 @@
+import { useEffect } from 'react'
+import About from './components/About'
+import Certificates from './components/Certificates'
+import Contact from './components/Contact'
+import Hero from './components/Hero'
+import Navbar from './components/Navbar'
+import Projects from './components/Projects'
+import Resume from './components/Resume'
+import Skills from './components/Skills'
+import { Icon } from './components/ui'
+import { profile } from './data/portfolio'
+import { useScrollProgress } from './hooks'
+
+function CursorGlow() {
+  useEffect(() => {
+    const onMove = (e) => {
+      document.documentElement.style.setProperty('--mx', `${e.clientX}px`)
+      document.documentElement.style.setProperty('--my', `${e.clientY}px`)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+  return <div className="cursor-glow pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+}
+
+function BackToTop() {
+  const { progress } = useScrollProgress()
+  const show = progress > 0.15
+
+  return (
+    <a
+      href="#home"
+      aria-label="Back to top"
+      className={`fixed right-4 bottom-4 z-30 rounded-full border border-zinc-200 bg-white/80 p-3 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6 dark:border-zinc-800 dark:bg-zinc-900/80 ${
+        show ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+      }`}
+    >
+      <Icon name="arrowUp" />
+    </a>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <CursorGlow />
+      <Navbar />
+      <main className="relative z-10">
+        <Hero />
+        <div className="border-t border-zinc-100 dark:border-zinc-900" />
+        <About />
+        <Skills />
+        <Projects />
+        <Certificates />
+        <Resume />
+        <Contact />
+      </main>
+      <footer className="relative z-10 border-t border-zinc-200 py-8 dark:border-zinc-800">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-sm text-zinc-500 sm:flex-row sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <p className="font-mono text-xs">Built with React, Vite & Tailwind</p>
+        </div>
+      </footer>
+      <BackToTop />
+    </>
+  )
+}
