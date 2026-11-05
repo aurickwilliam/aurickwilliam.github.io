@@ -1,6 +1,8 @@
 // All site content lives here. Edit this file to update the portfolio.
-// Images go in /public (e.g. /public/projects/apt.png -> image: '/projects/apt.png').
+// Images go in /public (e.g. /public/projects/apt.png -> image: `${base}projects/apt.png`).
 // Anything marked TODO is placeholder content waiting for real details.
+
+const base = import.meta.env.BASE_URL // '/portfolio/' on GitHub Pages
 
 export const profile = {
   name: 'Aurick William Lorenzo',
@@ -11,10 +13,10 @@ export const profile = {
     'Computer Science student majoring in Software Engineering. I build web and mobile apps with React, React Native, Next.js, and Flutter.',
   location: 'Valenzuela City, Metro Manila',
   email: 'aurickwilliam21@gmail.com',
-  photo: '/profile.png',
-  resume: '/RESUME_LORENZO.pdf',
+  photo: `${base}profile.png`,
+  resume: `${base}RESUME_LORENZO.pdf`,
   resumeDownloadName: 'Aurick-Lorenzo-Resume.pdf',
-  resumePreview: '/resume-preview.jpg', // image of the resume used when printing the site
+  resumePreview: `${base}resume-preview.jpg`, // image of the resume used when printing the site
   available: true, // shows the "Open to opportunities" badge
   socials: {
     github: 'https://github.com/aurickwilliam',
@@ -147,8 +149,8 @@ export const certificates = [
     issuer: 'STI College Caloocan',
     date: '1st Sem, S.Y. 2025–2026',
     note: 'Cumulative GWA of 1.22',
-    image: '/certificates/previews/PL_3.jpg',
-    file: '/certificates/PL_3.pdf',
+    image: `${base}certificates/previews/PL_3.jpg`,
+    file: `${base}certificates/PL_3.pdf`,
     url: null,
   },
   {
@@ -156,8 +158,8 @@ export const certificates = [
     issuer: 'Oracle Academy',
     date: 'June 2024',
     note: 'Award of course completion',
-    image: '/certificates/previews/certificate_java_fundamental.jpg',
-    file: '/certificates/certificate_java_fundamental.pdf',
+    image: `${base}certificates/previews/certificate_java_fundamental.jpg`,
+    file: `${base}certificates/certificate_java_fundamental.pdf`,
     url: null,
   },
   {
@@ -165,8 +167,8 @@ export const certificates = [
     issuer: 'STI College Caloocan',
     date: '2nd Sem, S.Y. 2023–2024',
     note: 'GWA of 1.25',
-    image: '/certificates/previews/PL_2.jpg',
-    file: '/certificates/PL_2.pdf',
+    image: `${base}certificates/previews/PL_2.jpg`,
+    file: `${base}certificates/PL_2.pdf`,
     url: null,
   },
   {
@@ -174,8 +176,8 @@ export const certificates = [
     issuer: 'STI College Caloocan',
     date: '1st Sem, S.Y. 2023–2024',
     note: 'GWA of 1.21',
-    image: '/certificates/previews/PL_Lorenzo.jpg',
-    file: '/certificates/PL_Lorenzo.pdf',
+    image: `${base}certificates/previews/PL_Lorenzo.jpg`,
+    file: `${base}certificates/PL_Lorenzo.pdf`,
     url: null,
   },
 ]
