@@ -2,7 +2,7 @@
 // Images go in /public (e.g. /public/projects/apt.png -> image: `${base}projects/apt.png`).
 // Anything marked TODO is placeholder content waiting for real details.
 
-const base = import.meta.env.BASE_URL // '/portfolio/' on GitHub Pages
+const base = import.meta.env.BASE_URL // '/' on GitHub Pages
 
 export const profile = {
   name: 'Aurick William Lorenzo',
