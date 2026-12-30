@@ -13,8 +13,9 @@ export const navLinks = [
 ]
 const sectionIds = ['home', ...navLinks.map((l) => l.id)]
 
-export default function Navbar() {
-  const active = useActiveSection(sectionIds)
+export default function Navbar({ isProjectPage = false }) {
+  const activeSection = useActiveSection(sectionIds)
+  const active = isProjectPage ? 'projects' : activeSection
   const { progress, scrolled } = useScrollProgress()
   const [dark, toggleTheme] = useTheme()
   const [open, setOpen] = useState(false)

@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { projects } from '../data/portfolio'
 import { prefersReducedMotion } from '../hooks'
-import Modal from './Modal'
 import { Chip, Cover, Icon, Reveal, Section, displayUrl } from './ui'
 
 const categories = ['All', ...new Set(projects.map((p) => p.category))]
@@ -101,10 +100,11 @@ function ProjectCard({ project, seed, onOpen }) {
 
 export default function Projects() {
   const [filter, setFilter] = useState('All')
-  const [selected, setSelected] = useState(null)
 
   const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
-  const close = () => setSelected(null)
+  const openProject = (project) => {
+    window.location.hash = `#/projects/${project.slug}`
+  }
 
   return (
     <Section id="projects" index="03" title="Projects" intro="Selected work, from school systems to shipped web apps.">
@@ -136,65 +136,11 @@ export default function Projects() {
             <ProjectCard
               project={project}
               seed={projects.indexOf(project)}
-              onOpen={() => setSelected(project)}
+              onOpen={() => openProject(project)}
             />
           </Reveal>
         ))}
       </div>
-
-      <Modal open={!!selected} onClose={close} label={selected?.title}>
-        {selected && (
-          <>
-            <div className="aspect-[16/9] overflow-hidden">
-              <Cover
-                src={selected.image}
-                alt={selected.title}
-                label={selected.title}
-                seed={projects.indexOf(selected)}
-              />
-            </div>
-            <div className="p-6 sm:p-8">
-              <p className="font-mono text-xs tracking-widest text-accent-600 uppercase dark:text-accent-400">
-                {selected.category}
-              </p>
-              <h3 className="mt-2 text-2xl font-bold tracking-tight">{selected.title}</h3>
-              {selected.award && (
-                <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800 dark:bg-amber-400/10 dark:text-amber-300">
-                  ★ {selected.award}
-                </p>
-              )}
-              <p className="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">{selected.details}</p>
-              <div className="mt-6 flex flex-wrap gap-1.5">
-                {selected.stack.map((s) => (
-                  <Chip key={s}>{s}</Chip>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {selected.live && (
-                  <a
-                    href={selected.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-600 dark:bg-white dark:text-zinc-900 dark:hover:bg-accent-400"
-                  >
-                    Visit live site <Icon name="arrowUpRight" />
-                  </a>
-                )}
-                {selected.repo && (
-                  <a
-                    href={selected.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold hover:border-zinc-900 dark:border-zinc-700 dark:hover:border-zinc-300"
-                  >
-                    View source <Icon name="arrowUpRight" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </>
-        )}
-      </Modal>
     </Section>
   )
 }

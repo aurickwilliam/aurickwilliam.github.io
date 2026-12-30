@@ -147,6 +147,8 @@ const strokePaths = {
   arrowUpRight: 'M7 17 17 7M8 7h9v9',
   arrowDown: 'M12 5v14m-6-6 6 6 6-6',
   arrowUp: 'M12 19V5m-6 6 6-6 6 6',
+  arrowLeft: 'M19 12H5m6 6-6-6 6-6',
+  arrowRight: 'M5 12h14m-6-6 6 6-6 6',
   download: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
   close: 'M6 6l12 12M18 6 6 18',
   menu: 'M4 7h16M4 12h16M4 17h16',
