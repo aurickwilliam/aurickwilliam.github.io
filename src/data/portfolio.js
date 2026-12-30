@@ -27,7 +27,7 @@ export const profile = {
 export const about = {
   paragraphs: [
     "I'm a Computer Science student at STI College Caloocan, majoring in Software Engineering and on the President's List every year since 2023. I like turning ideas into products people can actually use.",
-    'I build full-stack web and mobile apps with React, React Native, Next.js, and Flutter, using Supabase and Firebase on the back end. My rental platform APT won Best Methods of Research in 2025, and lately I have been exploring AI agents on AWS.',
+    'I build full-stack web and mobile apps with React, React Native, Next.js, and Flutter, using Supabase and Firebase on the back end. My rental platform APT won Best Methods of Research (2025) and Best CS Thesis (2026), and was presented at a 2026 symposium. Lately I have been exploring AI agents on AWS.',
   ],
   facts: [
     { label: 'Based in', value: 'Valenzuela City, PH' },
@@ -182,8 +182,15 @@ export const certificates = [
   },
 ]
 
-// Shown beside the resume preview, newest first.
+// Shown beside the resume preview.
 export const timeline = [
+  {
+    period: '2023 – 2027',
+    title: 'BS Computer Science',
+    place: 'STI College Caloocan',
+    description:
+      "President's Lister 2023–2026. Coursework in data structures and algorithms, software engineering, operating systems, databases, and web and mobile development.",
+  },
   {
     period: 'Aug 2026',
     title: 'Build Nights: Kiroverse Workshop Week 8',
@@ -192,23 +199,10 @@ export const timeline = [
       'Explored AWS agentic tools and built an AI agent with Kiro for a company knowledge-base chatbot.',
   },
   {
-    period: '2023 – 2027',
-    title: 'BS Computer Science, Software Engineering',
-    place: 'STI College Caloocan',
-    description:
-      "President's Lister 2023–2026. Coursework in data structures and algorithms, software engineering, operating systems, databases, and web and mobile development.",
-  },
-  {
     period: 'May – Jun 2023',
     title: 'IT / HR Assistant (OJT)',
     place: 'Scheele Laboratories Philippines Inc.',
     description:
       'Maintained staff hardware, set up routers, networking, and new employee laptops, and supported HR with payroll audits, records, and interviews.',
-  },
-  {
-    period: '2021 – 2023',
-    title: 'Senior High School, ICT: Mobile App & Web Development',
-    place: 'STI College Caloocan',
-    description: 'Where I started building for the web and mobile.',
   },
 ]
